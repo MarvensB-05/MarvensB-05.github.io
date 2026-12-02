@@ -1,929 +1,286 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Marvens Barthelemy - Computer Science student interested in Data Analytics, software development, and technology." />
-    <title>Marvens Barthelemy | Data Analytics Portfolio</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background: #0f172a;
-            color: #e2e8f0;
-            line-height: 1.7;
-            overflow-x: hidden;
-        }
-
-        a {
-            color: #38bdf8;
-            text-decoration: none;
-        }
-
-        .background-glow {
-            position: fixed;
-            width: 350px;
-            height: 350px;
-            border-radius: 50%;
-            filter: blur(120px);
-            opacity: 0.13;
-            pointer-events: none;
-            z-index: -1;
-            background: #0ea5e9;
-        }
-
-        .glow-one {
-            top: 10%;
-            left: -150px;
-        }
-
-        .glow-two {
-            bottom: 5%;
-            right: -150px;
-            background: #8b5cf6;
-        }
-
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(15, 23, 42, 0.88);
-            backdrop-filter: blur(15px);
-            display: flex;
-            justify-content: space-between;
-            padding: 15px 7%;
-            z-index: 1000;
-            align-items: center;
-            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
-        }
-
-        nav h1 {
-            font-size: 19px;
-            font-weight: 700;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 25px;
-        }
-
-        nav a {
-            color: #cbd5e1;
-            font-size: 13px;
-            transition: 0.3s;
-        }
-
-        nav a:hover {
-            color: #38bdf8;
-        }
-
-        section {
-            padding: 90px 7%;
-            max-width: 1250px;
-            margin: auto;
-            scroll-margin-top: 75px;
-        }
-
-        .section-title {
-            font-size: 30px;
-            margin-bottom: 10px;
-        }
-
-        .section-subtitle {
-            color: #94a3b8;
-            margin-bottom: 30px;
-            font-size: 14px;
-        }
-
-        .hero {
-            min-height: 95vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            position: relative;
-            padding-top: 140px;
-        }
-
-        .hero-tag {
-            display: inline-block;
-            color: #38bdf8;
-            background: rgba(56, 189, 248, 0.1);
-            border: 1px solid rgba(56, 189, 248, 0.3);
-            padding: 7px 18px;
-            border-radius: 30px;
-            font-size: 12px;
-            margin-bottom: 20px;
-            animation: float 4s ease-in-out infinite;
-        }
-
-        .hero h2 {
-            font-size: clamp(36px, 6vw, 60px);
-            line-height: 1.2;
-            margin-bottom: 18px;
-        }
-
-        .highlight {
-            color: #38bdf8;
-        }
-
-        .hero p {
-            color: #94a3b8;
-            max-width: 700px;
-            font-size: 15px;
-            margin-bottom: 25px;
-        }
-
-        .buttons {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 11px 21px;
-            background: #38bdf8;
-            color: #0f172a;
-            border-radius: 7px;
-            font-weight: 600;
-            font-size: 13px;
-            transition: 0.3s;
-        }
-
-        .btn:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 25px rgba(56, 189, 248, 0.25);
-        }
-
-        .btn-outline {
-            background: transparent;
-            color: #38bdf8;
-            border: 1px solid #38bdf8;
-        }
-
-        .floating-card {
-            position: absolute;
-            background: rgba(30, 41, 59, 0.9);
-            border: 1px solid #334155;
-            padding: 15px 20px;
-            border-radius: 12px;
-            font-size: 13px;
-            box-shadow: 0 10px 35px rgba(0,0,0,0.2);
-            animation: float 5s ease-in-out infinite;
-        }
-
-        .float-left {
-            left: 3%;
-            top: 30%;
-        }
-
-        .float-right {
-            right: 3%;
-            bottom: 25%;
-            animation-delay: 1.5s;
-        }
-
-        .floating-card strong {
-            display: block;
-            color: #38bdf8;
-            font-size: 18px;
-        }
-
-        @keyframes float {
-            0%, 100% {
-                transform: translateY(0);
-            }
-            50% {
-                transform: translateY(-13px);
-            }
-        }
-
-        .card {
-            background: rgba(30, 41, 59, 0.85);
-            padding: 23px;
-            border-radius: 15px;
-            margin-bottom: 20px;
-            border: 1px solid #334155;
-            transition: 0.3s;
-        }
-
-        .card:hover {
-            transform: translateY(-6px);
-            border-color: #38bdf8;
-            box-shadow: 0 12px 30px rgba(0,0,0,0.2);
-        }
-
-        .card h3 {
-            margin-bottom: 8px;
-            font-size: 19px;
-        }
-
-        .card p {
-            color: #94a3b8;
-            font-size: 14px;
-        }
-
-        .project-img {
-            width: 100%;
-            max-height: 280px;
-            object-fit: cover;
-            border-radius: 10px;
-            margin-bottom: 15px;
-            border: 1px solid #334155;
-        }
-
-        .project-link {
-            display: inline-block;
-            margin-top: 15px;
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-        .project-link:hover {
-            color: #7dd3fc;
-        }
-
-        .project-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-        }
-
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 15px;
-        }
-
-        .tag {
-            background: rgba(56, 189, 248, 0.1);
-            color: #7dd3fc;
-            border: 1px solid rgba(56, 189, 248, 0.2);
-            padding: 5px 11px;
-            border-radius: 20px;
-            font-size: 11px;
-        }
-
-        .status {
-            display: inline-block;
-            color: #fbbf24;
-            background: rgba(251, 191, 36, 0.1);
-            border: 1px solid rgba(251, 191, 36, 0.3);
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 10px;
-            margin-bottom: 10px;
-        }
-
-        .about-container {
-            display: flex;
-            gap: 40px;
-            align-items: center;
-        }
-
-        .about-img {
-            width: 220px;
-            height: 220px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid #38bdf8;
-            flex-shrink: 0;
-            animation: float 5s ease-in-out infinite;
-        }
-
-        .about-text {
-            color: #94a3b8;
-            font-size: 14px;
-        }
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
-        }
-
-        .skill-card {
-            background: #1e293b;
-            border: 1px solid #334155;
-            border-radius: 13px;
-            padding: 22px;
-            transition: 0.3s;
-        }
-
-        .skill-card:hover {
-            transform: translateY(-7px);
-            border-color: #38bdf8;
-        }
-
-        .skill-card h3 {
-            color: #38bdf8;
-            margin-bottom: 10px;
-            font-size: 16px;
-        }
-
-        .skill-card p {
-            font-size: 13px;
-            color: #94a3b8;
-        }
-
-        .coursework {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .coursework span {
-            background: #1e293b;
-            border: 1px solid #334155;
-            padding: 9px 14px;
-            border-radius: 8px;
-            font-size: 12px;
-            color: #cbd5e1;
-        }
-
-        .contact-card {
-            text-align: center;
-            padding: 35px;
-        }
-
-        .contact-card p {
-            margin: 10px 0;
-        }
-
-        footer {
-            text-align: center;
-            padding: 25px;
-            color: #64748b;
-            border-top: 1px solid #1e293b;
-            font-size: 12px;
-        }
-
-        @media (max-width: 850px) {
-            .floating-card {
-                display: none;
-            }
-
-            .skills-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 650px) {
-            nav {
-                padding: 13px 5%;
-                flex-direction: column;
-                gap: 10px;
-            }
-
-            nav ul {
-                gap: 13px;
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-
-            nav a {
-                font-size: 11px;
-            }
-
-            section {
-                padding: 75px 6%;
-            }
-
-            .hero {
-                padding-top: 160px;
-            }
-
-            .about-container {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .project-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .skills-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation: none !important;
-                scroll-behavior: auto !important;
-                transition: none !important;
-            }
-        }
-    </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Marvens Barthelemy - Computer Science student interested in Data Analytics, software development, and technology." />
+<title>Marvens Barthelemy | Data Analytics Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060814;--panel:rgba(16,22,48,.62);--line:rgba(148,163,255,.16);--tx:#e6eaff;--mut:#97a0c8;--c1:#4cc9f0;--c2:#a78bfa;--c3:#f472b6;--grad:linear-gradient(110deg,var(--c1),var(--c2) 55%,var(--c3))}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--tx);line-height:1.7;overflow-x:hidden}
+a{color:var(--c1);text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--c1);outline-offset:3px;border-radius:6px}
+.mono{font-family:'JetBrains Mono',monospace}
+#net{position:fixed;inset:0;z-index:-2}
+.orb{position:fixed;border-radius:50%;filter:blur(110px);opacity:.22;z-index:-1;pointer-events:none;animation:drift 18s ease-in-out infinite}
+.o1{width:420px;height:420px;background:var(--c2);top:-80px;left:-100px}
+.o2{width:380px;height:380px;background:var(--c1);bottom:5%;right:-120px;animation-delay:-6s}
+.o3{width:300px;height:300px;background:var(--c3);top:48%;left:35%;opacity:.12;animation-delay:-11s}
+@keyframes drift{50%{transform:translate(60px,-50px) scale(1.12)}}
+#glow{position:fixed;width:460px;height:460px;margin:-230px 0 0 -230px;border-radius:50%;background:radial-gradient(circle,rgba(167,139,250,.14),transparent 65%);pointer-events:none;z-index:-1;left:50%;top:50%}
+#prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:2000;box-shadow:0 0 12px var(--c1)}
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:1000;display:flex;align-items:center;gap:26px;padding:10px 12px 10px 24px;background:rgba(10,14,34,.7);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:60px;max-width:96vw}
+nav .logo{font-weight:700;font-size:15px;white-space:nowrap;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav ul{display:flex;list-style:none;gap:4px}
+nav ul a{color:var(--mut);font-size:13px;padding:6px 12px;border-radius:30px;transition:.25s;display:block}
+nav ul a:hover{color:#fff;background:rgba(167,139,250,.16)}
+section{padding:110px 7%;max-width:1240px;margin:auto;scroll-margin-top:60px}
+h2.t{font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:-.02em;margin-bottom:8px}
+h2.t::before{content:"> ";font-family:'JetBrains Mono',monospace;color:var(--c1);font-weight:400}
+.sub{color:var(--mut);margin-bottom:38px;max-width:60ch}
+/* hero */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;padding-top:130px}
+.badge{font-size:12px;color:var(--c1);border:1px solid rgba(76,201,240,.35);background:rgba(76,201,240,.08);padding:7px 18px;border-radius:40px;margin-bottom:26px;display:inline-flex;gap:9px;align-items:center}
+.badge i{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.hero h1{font-size:clamp(40px,8vw,84px);line-height:1.05;letter-spacing:-.035em;font-weight:700;margin-bottom:20px}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200%;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:200%}}
+.typed{font-size:clamp(15px,2.2vw,20px);color:var(--c1);min-height:32px;margin-bottom:16px}
+.typed::after{content:"▍";animation:blink 1s steps(2) infinite;color:var(--c3)}
+@keyframes blink{50%{opacity:0}}
+.hero p.lead{color:var(--mut);max-width:680px;margin-bottom:32px}
+.buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.btn{padding:12px 24px;border-radius:12px;font-weight:600;font-size:14px;transition:.3s;display:inline-block;border:1px solid var(--line);color:var(--tx);background:rgba(20,26,58,.6)}
+.btn:hover{transform:translateY(-4px);border-color:var(--c1);box-shadow:0 10px 30px rgba(76,201,240,.22)}
+.btn.main{background:var(--grad);color:#0a0d22;border:0}
+.btn.main:hover{box-shadow:0 10px 34px rgba(167,139,250,.5)}
+.fl{position:absolute;font-size:12px;padding:8px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(8px);color:var(--tx);will-change:transform;animation:bob 6s ease-in-out infinite}
+.fl b{color:var(--c1);font-weight:500}
+@keyframes bob{50%{margin-top:-16px}}
+.f1{left:6%;top:28%}.f2{right:7%;top:24%;animation-delay:-2s}.f3{left:12%;bottom:18%;animation-delay:-4s}.f4{right:10%;bottom:20%;animation-delay:-1s}.f5{left:40%;top:16%;animation-delay:-3s}
+.scroll{position:absolute;bottom:24px;color:var(--mut);font-size:11px;animation:bob 3s ease-in-out infinite}
+/* panels */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;backdrop-filter:blur(10px);transition:border-color .3s,box-shadow .3s,transform .15s;transform-style:preserve-3d;position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(167,139,250,.16),transparent 70%);opacity:0;transition:.3s;pointer-events:none}
+.card:hover{border-color:rgba(167,139,250,.55);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.card:hover::after{opacity:1}
+.card h3{font-size:20px;margin-bottom:4px}
+.card p{color:var(--mut);font-size:14.5px}
+.meta{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--c2)!important;margin-bottom:10px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{font-family:'JetBrains Mono',monospace;font-size:11px;color:#c7d2fe;background:rgba(129,140,248,.1);border:1px solid rgba(129,140,248,.25);padding:4px 11px;border-radius:20px}
+/* about */
+.about{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center}
+.avatar{width:230px;height:230px;border-radius:50%;padding:4px;background:var(--grad);position:relative;animation:bob 6s ease-in-out infinite}
+.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#0c1030;display:block}
+.avatar::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px dashed rgba(76,201,240,.4);animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.about p{color:var(--mut);margin-bottom:14px}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+.stat{padding:14px 20px;border-radius:14px;border:1px solid var(--line);background:var(--panel);min-width:120px}
+.stat strong{display:block;font-size:26px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.2}
+.stat span{font-size:12px;color:var(--mut)}
+/* skills */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px;background:rgba(76,201,240,.1);border:1px solid rgba(76,201,240,.3);color:var(--c1);font-family:'JetBrains Mono',monospace;font-size:14px}
+/* timeline */
+.tl{position:relative;padding-left:34px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--c1),var(--c2),transparent)}
+.tl .card{margin-bottom:20px}
+.tl .card::before{content:"";position:absolute;left:-33px;top:30px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--c1);box-shadow:0 0 12px var(--c1)}
+.tl .card{overflow:visible}
+.live{color:#34d399!important}
+/* projects */
+.pimg{width:100%;height:200px;object-fit:cover;border-radius:12px;border:1px solid var(--line);margin-bottom:16px;background:linear-gradient(135deg,#10173a,#1b1240)}
+.status{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11px;color:#fbbf24;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.3);padding:4px 11px;border-radius:20px;margin-bottom:12px}
+.plink{display:inline-block;margin-top:16px;font-size:14px;font-weight:600}
+.plink:hover{color:#fff}
+.proj-wide{grid-column:1/-1}
+.ph{height:200px;border-radius:12px;border:1px dashed rgba(167,139,250,.4);margin-bottom:16px;display:grid;place-items:center;font-family:'JetBrains Mono',monospace;color:var(--c2);font-size:13px;background:repeating-linear-gradient(45deg,rgba(167,139,250,.05) 0 10px,transparent 10px 20px)}
+/* coursework */
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chips span{font-family:'JetBrains Mono',monospace;font-size:12.5px;padding:10px 16px;border-radius:10px;background:var(--panel);border:1px solid var(--line);color:#c7d2fe;transition:.3s;animation:bob 7s ease-in-out infinite}
+.chips span:nth-child(3n){animation-delay:-2s}.chips span:nth-child(3n+1){animation-delay:-4s}
+.chips span:hover{border-color:var(--c3);color:#fff;transform:scale(1.06)}
+/* contact */
+.contact{text-align:center;padding:50px 28px}
+.contact p{margin:8px 0;color:var(--mut)}
+.contact .btn{margin-top:20px}
+footer{text-align:center;padding:30px;color:#6b74a0;font-size:12px;border-top:1px solid var(--line)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media(max-width:900px){.fl{display:none}.grid3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){nav{border-radius:20px;flex-direction:column;gap:6px;padding:12px;top:8px;width:94vw}nav ul{flex-wrap:wrap;justify-content:center}nav ul a{font-size:12px;padding:4px 8px}section{padding:80px 6%}.hero{padding-top:170px}.about{grid-template-columns:1fr;text-align:center;justify-items:center}.grid3,.grid2{grid-template-columns:1fr}.stats{justify-content:center}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
 </head>
-
 <body>
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div id="glow"></div><div id="prog"></div>
 
-<div class="background-glow glow-one"></div>
-<div class="background-glow glow-two"></div>
-
-<!-- NAVBAR -->
-
-<nav>
-    <h1>Marvens Barthelemy</h1>
-
-    <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#coursework">Coursework</a></li>
-        <li><a href="#education">Education</a></li>
-        <li><a href="#contact">Contact</a></li>
-    </ul>
+<nav aria-label="Main">
+  <span class="logo">Marvens Barthelemy</span>
+  <ul>
+    <li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#coursework">Coursework</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li>
+  </ul>
 </nav>
 
-<!-- HERO -->
+<section class="hero" id="top">
+  <div class="fl f1 mono" data-d="22"><b>import</b> pandas as pd</div>
+  <div class="fl f2 mono" data-d="-18"><b>SELECT</b> insight FROM data;</div>
+  <div class="fl f3 mono" data-d="30"><b>C++</b> · N-body physics</div>
+  <div class="fl f4 mono" data-d="-26"><b>XLOOKUP</b> · PivotTables</div>
+  <div class="fl f5 mono" data-d="14"><b>React</b> · Vite</div>
 
-<section class="hero">
-
-    <div class="floating-card float-left">
-        <strong>Python</strong>
-        Data Analysis
-    </div>
-
-    <div class="floating-card float-right">
-        <strong>SQL + Excel</strong>
-        Data Insights
-    </div>
-
-    <span class="hero-tag">
-        Computer Science Student | Aspiring Data Analyst
-    </span>
-
-    <h2>
-        Hi, I'm Marvens <br>
-        I Turn <span class="highlight">Data Into Insights.</span>
-    </h2>
-
-    <p>
-        Computer Science student at the University of Massachusetts Lowell
-        with experience in data analytics, programming, and software development.
-        Passionate about using technology, analytical thinking, and data-driven
-        problem-solving to make meaningful decisions.
-    </p>
-
-    <div class="buttons">
-        <a class="btn" href="#projects">Explore Projects</a>
-
-        <a class="btn btn-outline"
-           href="MB_Resume(1).pdf"
-           target="_blank"
-           rel="noopener noreferrer">View Resume</a>
-
-        <a class="btn btn-outline"
-           href="https://github.com/MarvensB-05"
-           target="_blank"
-           rel="noopener noreferrer">GitHub</a>
-
-        <a class="btn btn-outline"
-           href="https://www.linkedin.com/in/marvens-barthelemy-2b80042b3/"
-           target="_blank"
-           rel="noopener noreferrer">LinkedIn</a>
-    </div>
-
+  <span class="badge mono"><i></i>Computer Science Student | Aspiring Data Analyst</span>
+  <h1>Hi, I'm Marvens.<br><span class="grad">I turn data into insights.</span></h1>
+  <div class="typed mono" id="typed" aria-live="off"></div>
+  <p class="lead">Computer Science student at the University of Massachusetts Lowell with experience in data analytics, programming, and software development. Passionate about using technology, analytical thinking, and data-driven problem-solving to make meaningful decisions.</p>
+  <div class="buttons">
+    <a class="btn main" href="#projects">Explore Projects</a>
+    <a class="btn" href="MB_Resume(1).pdf" target="_blank" rel="noopener noreferrer">View Resume</a>
+    <a class="btn" href="https://github.com/MarvensB-05" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/marvens-barthelemy-2b80042b3/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  </div>
+  <div class="scroll mono">scroll ↓</div>
 </section>
-
-<!-- ABOUT -->
 
 <section id="about">
-
-    <h2 class="section-title">About Me</h2>
-
-    <p class="section-subtitle">
-        A little about my background and interests.
-    </p>
-
-    <div class="about-container">
-
-        <img src="profile.jpg"
-             class="about-img"
-             alt="Marvens Barthelemy">
-
-        <div class="about-text">
-
-            <p>
-                I'm Marvens Barthelemy, a Computer Science student at the
-                University of Massachusetts Lowell. I am interested in Data Analytics,
-                software development, and solving complex problems through technology.
-            </p>
-
-            <br>
-
-            <p>
-                Through my data analytics internship at A Better Way, Inc.,
-                I've gained exposure to data collection, organization,
-                and analysis. I enjoy finding ways to turn information
-                into meaningful insights.
-            </p>
-
-            <br>
-
-            <p>
-                I also enjoy building applications, exploring algorithms,
-                and collaborating on software engineering projects.
-                My long-term goal is to continue developing my technical
-                and analytical skills while pursuing a Master's degree
-                in Computer Science.
-            </p>
-
-        </div>
+  <h2 class="t rv">About Me</h2>
+  <p class="sub rv">A little about my background and interests.</p>
+  <div class="about rv">
+    <div class="avatar"><img src="profile.jpg" alt="Marvens Barthelemy" onerror="this.style.visibility='hidden'"></div>
+    <div>
+      <p>I'm Marvens Barthelemy, a Computer Science student at the University of Massachusetts Lowell. I am interested in Data Analytics, software development, and solving complex problems through technology.</p>
+      <p>Through my data analytics internships at A Better Way, I've gained exposure to data collection, organization, and analysis. I enjoy finding ways to turn information into meaningful insights.</p>
+      <p>I also enjoy building applications, exploring algorithms, and collaborating on software engineering projects. My long-term goal is to continue developing my technical and analytical skills while pursuing a Master's degree in Computer Science.</p>
+      <div class="stats">
+        <div class="stat"><strong><span data-n="3.4" data-f="2">0</span></strong><span>GPA / 4.00</span></div>
+        <div class="stat"><strong><span data-n="3" data-f="0">0</span></strong><span>Featured projects</span></div>
+        <div class="stat"><strong><span data-n="10" data-f="0">0</span></strong><span>CS &amp; math courses</span></div>
+      </div>
     </div>
+  </div>
 </section>
-
-<!-- SKILLS -->
 
 <section id="skills">
-
-    <h2 class="section-title">Technical Skills</h2>
-
-    <p class="section-subtitle">
-        Technologies and skills I use to solve problems and build solutions.
-    </p>
-
-    <div class="skills-grid">
-
-        <div class="skill-card">
-            <h3>Data Analytics</h3>
-            <p>
-                Data Collection, Data Cleaning, Data Validation,
-                Data Interpretation, Data Analysis
-            </p>
-            <div class="tags">
-                <span class="tag">SQL</span>
-                <span class="tag">Python</span>
-            </div>
-        </div>
-
-        <div class="skill-card">
-            <h3>Microsoft Excel</h3>
-            <p>
-                Spreadsheet analysis, PivotTables, XLOOKUP,
-                charts, and data visualization.
-            </p>
-            <div class="tags">
-                <span class="tag">Excel</span>
-                <span class="tag">PivotTables</span>
-            </div>
-        </div>
-
-        <div class="skill-card">
-            <h3>Programming</h3>
-            <p>
-                Programming and algorithm development using
-                multiple programming languages.
-            </p>
-            <div class="tags">
-                <span class="tag">Python</span>
-                <span class="tag">Java</span>
-                <span class="tag">C++</span>
-                <span class="tag">JavaScript</span>
-            </div>
-        </div>
-
-        <div class="skill-card">
-            <h3>Development Tools</h3>
-            <p>
-                Version control, collaborative development,
-                and interactive programming environments.
-            </p>
-            <div class="tags">
-                <span class="tag">Git</span>
-                <span class="tag">GitHub</span>
-                <span class="tag">Jupyter Notebook</span>
-            </div>
-        </div>
-
-        <div class="skill-card">
-            <h3>Web Development</h3>
-            <p>
-                Building responsive web applications and
-                integrating external APIs.
-            </p>
-            <div class="tags">
-                <span class="tag">HTML</span>
-                <span class="tag">CSS</span>
-                <span class="tag">React</span>
-            </div>
-        </div>
-
-        <div class="skill-card">
-            <h3>Professional Skills</h3>
-            <p>
-                Analytical thinking, communication,
-                teamwork, and problem-solving.
-            </p>
-            <div class="tags">
-                <span class="tag">Collaboration</span>
-                <span class="tag">Problem Solving</span>
-            </div>
-        </div>
-
-    </div>
+  <h2 class="t rv">Technical Skills</h2>
+  <p class="sub rv">Technologies and skills I use to solve problems and build solutions.</p>
+  <div class="grid3">
+    <div class="card rv tilt"><div class="ic">{ }</div><h3>Data Analytics</h3><p>Data Collection, Data Cleaning, Data Validation, Data Interpretation, Data Analysis</p><div class="tags"><span class="tag">SQL</span><span class="tag">Python</span></div></div>
+    <div class="card rv tilt"><div class="ic">Σ</div><h3>Microsoft Excel</h3><p>Spreadsheet analysis, PivotTables, XLOOKUP, charts, and data visualization.</p><div class="tags"><span class="tag">Excel</span><span class="tag">PivotTables</span></div></div>
+    <div class="card rv tilt"><div class="ic">&lt;/&gt;</div><h3>Programming</h3><p>Programming and algorithm development using multiple programming languages.</p><div class="tags"><span class="tag">Python</span><span class="tag">Java</span><span class="tag">C++</span><span class="tag">JavaScript</span></div></div>
+    <div class="card rv tilt"><div class="ic">git</div><h3>Development Tools</h3><p>Version control, collaborative development, and interactive programming environments.</p><div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Jupyter Notebook</span></div></div>
+    <div class="card rv tilt"><div class="ic">www</div><h3>Web Development</h3><p>Building responsive web applications and integrating external APIs.</p><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">React</span></div></div>
+    <div class="card rv tilt"><div class="ic">♦</div><h3>Professional Skills</h3><p>Analytical thinking, communication, teamwork, and problem-solving.</p><div class="tags"><span class="tag">Collaboration</span><span class="tag">Problem Solving</span></div></div>
+  </div>
 </section>
-
-<!-- EXPERIENCE -->
 
 <section id="experience">
-
-    <h2 class="section-title">Experience</h2>
-
-    <p class="section-subtitle">
-        Professional experience and opportunities.
-    </p>
-
-    <!-- A BETTER WAY, PAC -->
-
-    <div class="card">
-        <h3>Data Analytics Intern</h3>
-        <p><strong>A Better Way, PAC</strong> | June 2026 – September 2026</p>
-
-        <p>
-            Supported data collection, organization, and analysis
-            to help transform information into meaningful insights.
-            Applied analytical thinking and attention to detail
-            while gaining practical experience working with data.
-        </p>
-
-        <div class="tags">
-            <span class="tag">Data Analytics</span>
-            <span class="tag">Data Collection</span>
-            <span class="tag">Data Organization</span>
-            <span class="tag">Data Analysis</span>
-        </div>
-    </div>
-
-    <!-- A BETTER WAY, INC. -->
-
-    <div class="card">
-        <h3>Data Analytics Intern</h3>
-        <p><strong>A Better Way, Inc.</strong> | May 2026 – June 2026</p>
-
-        <p>
-            Gained experience in data collection, organization,
-            and analysis. Applied analytical thinking and attention
-            to detail to help transform information into meaningful insights.
-        </p>
-
-        <div class="tags">
-            <span class="tag">Data Analytics</span>
-            <span class="tag">Data Collection</span>
-            <span class="tag">Data Organization</span>
-        </div>
-    </div>
-
-    <!-- AMAZON -->
-
-    <div class="card">
-        <h3>Fulfillment Associate</h3>
-        <p><strong>Amazon</strong> | May 2024 – Present</p>
-
-        <p>
-            Monitor robotic systems, troubleshoot automated workflows,
-            and support efficient package distribution operations.
-        </p>
-    </div>
-
-    <!-- BOYS & GIRLS CLUB -->
-
-    <div class="card">
-        <h3>Computer Literacy and Coding Assistant</h3>
-        <p><strong>Boys & Girls Club of Greater Lowell</strong> | Sep 2024 – May 2025</p>
-
-        <p>
-            Helped young learners develop computer literacy,
-            introductory coding, and problem-solving skills.
-        </p>
-    </div>
-
+  <h2 class="t rv">Experience</h2>
+  <p class="sub rv">Professional experience and opportunities.</p>
+  <div class="tl">
+    <div class="card rv"><h3>Data Analytics Intern</h3><p class="meta">A Better Way, PAC | June 2026 – September 2026</p><p>Supported data collection, organization, and analysis to help transform information into meaningful insights. Applied analytical thinking and attention to detail while gaining practical experience working with data.</p><div class="tags"><span class="tag">Data Analytics</span><span class="tag">Data Collection</span><span class="tag">Data Organization</span><span class="tag">Data Analysis</span></div></div>
+    <div class="card rv"><h3>Data Analytics Intern</h3><p class="meta">A Better Way, Inc. | May 2026 – June 2026</p><p>Gained experience in data collection, organization, and analysis. Applied analytical thinking and attention to detail to help transform information into meaningful insights.</p><div class="tags"><span class="tag">Data Analytics</span><span class="tag">Data Collection</span><span class="tag">Data Organization</span></div></div>
+    <div class="card rv"><h3>Fulfillment Associate</h3><p class="meta live">Amazon | May 2024 – Present</p><p>Monitor robotic systems, troubleshoot automated workflows, and support efficient package distribution operations.</p></div>
+    <div class="card rv"><h3>Computer Literacy and Coding Assistant</h3><p class="meta">Boys &amp; Girls Club of Greater Lowell | Sep 2024 – May 2025</p><p>Helped young learners develop computer literacy, introductory coding, and problem-solving skills.</p></div>
+  </div>
 </section>
-
-<!-- PROJECTS -->
 
 <section id="projects">
-
-    <h2 class="section-title">Featured Projects</h2>
-
-    <p class="section-subtitle">
-        A collection of programming, analytical, and software development projects.
-    </p>
-
-    <div class="project-grid">
-
-        <!-- N BODY -->
-
-        <div class="card">
-
-            <img class="project-img"
-                 src="nbody1.png"
-                 alt="N-Body Simulation Screenshot">
-
-            <h3>N-Body Solar System Simulation</h3>
-
-            <p>
-                Physics-based C++ simulation modeling gravitational
-                interactions between celestial bodies using an
-                N-body algorithm. Visualizes planetary motion
-                through numerical computation.
-            </p>
-
-            <div class="tags">
-                <span class="tag">C++</span>
-                <span class="tag">Algorithms</span>
-                <span class="tag">Physics</span>
-            </div>
-
-            <a class="project-link"
-               href="https://github.com/MarvensB-05/nbody-simulation"
-               target="_blank"
-               rel="noopener noreferrer">View GitHub →</a>
-
-        </div>
-
-        <!-- WEATHER -->
-
-        <div class="card">
-
-            <img class="project-img"
-                 src="weather1.png"
-                 alt="Weather Application Screenshot">
-
-            <h3>Weather Application</h3>
-
-            <p>
-                Responsive weather dashboard that retrieves
-                real-time weather information through the
-                OpenWeatherMap API, including temperature,
-                humidity, and wind speed.
-            </p>
-
-            <div class="tags">
-                <span class="tag">JavaScript</span>
-                <span class="tag">HTML</span>
-                <span class="tag">CSS</span>
-                <span class="tag">API</span>
-            </div>
-
-            <a class="project-link"
-               href="https://github.com/MarvensB-05/weather-api"
-               target="_blank"
-               rel="noopener noreferrer">View GitHub →</a>
-
-        </div>
-
-        <!-- QW4RTY -->
-
-        <div class="card">
-
-            <span class="status">In Development | Expected Dec 2026</span>
-
-            <h3>QW4RTY – Math Type Racer Game</h3>
-
-            <p>
-                Collaborative software engineering project developing
-                an interactive educational game featuring timed
-                mathematical challenges. Designed to help users
-                improve calculation speed and accuracy through gameplay.
-            </p>
-
-            <div class="tags">
-                <span class="tag">React</span>
-                <span class="tag">JavaScript</span>
-                <span class="tag">Vite</span>
-                <span class="tag">CSS</span>
-                <span class="tag">GitHub</span>
-            </div>
-
-            <a class="project-link"
-               href="https://github.com/SWE-1-Type-Racer-Game/qw4rty-game"
-               target="_blank"
-               rel="noopener noreferrer">View GitHub →</a>
-
-        </div>
-
+  <h2 class="t rv">Featured Projects</h2>
+  <p class="sub rv">A collection of programming, analytical, and software development projects.</p>
+  <div class="grid2">
+    <div class="card rv tilt">
+      <img class="pimg" src="nbody1.png" alt="N-Body Simulation Screenshot" onerror="this.style.display='none'">
+      <h3>N-Body Solar System Simulation</h3>
+      <p>Physics-based C++ simulation modeling gravitational interactions between celestial bodies using an N-body algorithm. Visualizes planetary motion through numerical computation.</p>
+      <div class="tags"><span class="tag">C++</span><span class="tag">Algorithms</span><span class="tag">Physics</span></div>
+      <a class="plink" href="https://github.com/MarvensB-05/nbody-simulation" target="_blank" rel="noopener noreferrer">View GitHub →</a>
     </div>
-
+    <div class="card rv tilt">
+      <img class="pimg" src="weather1.png" alt="Weather Application Screenshot" onerror="this.style.display='none'">
+      <h3>Weather Application</h3>
+      <p>Responsive weather dashboard that retrieves real-time weather information through the OpenWeatherMap API, including temperature, humidity, and wind speed.</p>
+      <div class="tags"><span class="tag">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">API</span></div>
+      <a class="plink" href="https://github.com/MarvensB-05/weather-api" target="_blank" rel="noopener noreferrer">View GitHub →</a>
+    </div>
+    <div class="card rv tilt proj-wide">
+      <span class="status">In Development | Expected Dec 2026</span>
+      <h3>QW4RTY – Math Type Racer Game</h3>
+      <p>Collaborative software engineering project developing an interactive educational game featuring timed mathematical challenges. Designed to help users improve calculation speed and accuracy through gameplay.</p>
+      <div class="tags"><span class="tag">React</span><span class="tag">JavaScript</span><span class="tag">Vite</span><span class="tag">CSS</span><span class="tag">GitHub</span></div>
+      <a class="plink" href="https://github.com/SWE-1-Type-Racer-Game/qw4rty-game" target="_blank" rel="noopener noreferrer">View GitHub →</a>
+    </div>
+  </div>
 </section>
-
-<!-- COURSEWORK -->
 
 <section id="coursework">
-
-    <h2 class="section-title">Relevant Coursework</h2>
-
-    <p class="section-subtitle">
-        Academic foundation in computer science and mathematics.
-    </p>
-
-    <div class="coursework">
-        <span>Computing I</span>
-        <span>Computing II</span>
-        <span>Computing III</span>
-        <span>Computing IV</span>
-        <span>Assembly Language Programming</span>
-        <span>Logic Design</span>
-        <span>Computer Architecture</span>
-        <span>Foundations of Computer Science</span>
-        <span>Discrete Mathematics I</span>
-        <span>Discrete Mathematics II</span>
-    </div>
-
+  <h2 class="t rv">Relevant Coursework</h2>
+  <p class="sub rv">Academic foundation in computer science and mathematics.</p>
+  <div class="chips rv">
+    <span>Computing I</span><span>Computing II</span><span>Computing III</span><span>Computing IV</span><span>Assembly Language Programming</span><span>Logic Design</span><span>Computer Architecture</span><span>Foundations of Computer Science</span><span>Discrete Mathematics I</span><span>Discrete Mathematics II</span>
+  </div>
 </section>
-
-<!-- EDUCATION -->
 
 <section id="education">
-
-    <h2 class="section-title">Education</h2>
-
-    <div class="card">
-        <h3>University of Massachusetts Lowell</h3>
-
-        <p>B.S. in Computer Science, Minor in Mathematics</p>
-
-        <p>Expected Graduation: May 2027 | GPA: 3.40 / 4.00</p>
-
-        <br>
-
-        <p><strong>Planned Graduate Studies</strong></p>
-
-        <p>M.S. in Computer Science</p>
-
-        <p>Expected Graduation: May 2028</p>
-    </div>
-
+  <h2 class="t rv">Education</h2>
+  <div class="card rv">
+    <h3>University of Massachusetts Lowell</h3>
+    <p class="meta">B.S. in Computer Science, Minor in Mathematics</p>
+    <p>Expected Graduation: May 2027 | GPA: 3.40 / 4.00</p>
+    <p style="margin-top:16px;color:var(--tx)"><strong>Planned Graduate Studies</strong></p>
+    <p>M.S. in Computer Science · Expected Graduation: May 2028</p>
+  </div>
 </section>
-
-<!-- CONTACT -->
 
 <section id="contact">
-
-    <h2 class="section-title">Let's Connect</h2>
-
-    <p class="section-subtitle">
-        Interested in collaborating, discussing technology,
-        or connecting about internship opportunities?
-    </p>
-
-    <div class="card contact-card">
-
-        <p>Email:
-            <a href="mailto:barthelemymarvens@gmail.com">
-                barthelemymarvens@gmail.com
-            </a>
-        </p>
-
-        <p>GitHub:
-            <a href="https://github.com/MarvensB-05"
-               target="_blank"
-               rel="noopener noreferrer">
-                MarvensB-05
-            </a>
-        </p>
-
-        <p>LinkedIn:
-            <a href="https://www.linkedin.com/in/marvens-barthelemy-2b80042b3/"
-               target="_blank"
-               rel="noopener noreferrer">View Profile</a>
-        </p>
-
-        <p>Location: Haverhill, Massachusetts</p>
-
-        <br>
-
-        <a class="btn" href="mailto:barthelemymarvens@gmail.com">
-            Contact Me
-        </a>
-
-    </div>
-
+  <h2 class="t rv">Let's Connect</h2>
+  <p class="sub rv">Interested in collaborating, discussing technology, or connecting about internship opportunities?</p>
+  <div class="card contact rv">
+    <p>Email: <a href="mailto:barthelemymarvens@gmail.com">barthelemymarvens@gmail.com</a></p>
+    <p>GitHub: <a href="https://github.com/MarvensB-05" target="_blank" rel="noopener noreferrer">MarvensB-05</a></p>
+    <p>LinkedIn: <a href="https://www.linkedin.com/in/marvens-barthelemy-2b80042b3/" target="_blank" rel="noopener noreferrer">View Profile</a></p>
+    <p>Location: Haverhill, Massachusetts</p>
+    <a class="btn main" href="mailto:barthelemymarvens@gmail.com">Contact Me</a>
+  </div>
 </section>
 
-<footer>
-    © 2026 Marvens Barthelemy | Data Analytics & Computer Science Portfolio
-</footer>
+<footer>© 2026 Marvens Barthelemy | Data Analytics &amp; Computer Science Portfolio</footer>
 
+<script>
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* particle constellation */
+var cv=document.getElementById('net'),cx=cv.getContext('2d'),W,H,P=[],M={x:-999,y:-999};
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;P=[];var n=Math.min(110,Math.floor(W*H/14000));for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.6+.6,h:Math.random()<.5?190:265})}
+size();addEventListener('resize',size);
+addEventListener('mousemove',function(e){M.x=e.clientX;M.y=e.clientY;var g=document.getElementById('glow');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';
+ document.querySelectorAll('.fl').forEach(function(el){var d=+el.dataset.d;el.style.transform='translate('+((e.clientX/W-.5)*d)+'px,'+((e.clientY/H-.5)*d)+'px)'})});
+function draw(){cx.clearRect(0,0,W,H);
+ for(var i=0;i<P.length;i++){var a=P[i];a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;
+  var dx=a.x-M.x,dy=a.y-M.y,d=Math.hypot(dx,dy);if(d<120){a.x+=dx/d*1.4;a.y+=dy/d*1.4}
+  cx.beginPath();cx.arc(a.x,a.y,a.r,0,6.283);cx.fillStyle='hsla('+a.h+',90%,70%,.85)';cx.fill();
+  for(var j=i+1;j<P.length;j++){var b=P[j],l=Math.hypot(a.x-b.x,a.y-b.y);if(l<130){cx.strokeStyle='hsla('+a.h+',85%,65%,'+(.22*(1-l/130))+')';cx.lineWidth=.7;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+  if(d<170){cx.strokeStyle='rgba(244,114,182,'+(.4*(1-d/170))+')';cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(M.x,M.y);cx.stroke()}}
+ if(!reduce)requestAnimationFrame(draw)}
+draw();
+/* typing */
+var roles=['Data Analyst in the making','Python · SQL · Excel','Building with C++ and React','Turning raw data into decisions'],ri=0,ci=0,del=false,t=document.getElementById('typed');
+function type(){var s=roles[ri];if(reduce){t.textContent=s;return}
+ t.textContent=s.slice(0,ci);
+ if(!del&&ci<s.length){ci++;setTimeout(type,70)}else if(!del){del=true;setTimeout(type,1500)}else if(ci>0){ci--;setTimeout(type,35)}else{del=false;ri=(ri+1)%roles.length;setTimeout(type,300)}}
+type();
+/* reveal + counters */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
+var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target,n=+el.dataset.n,f=+el.dataset.f,s=performance.now();
+ (function step(now){var p=Math.min(1,(now-s)/1400),v=n*(1-Math.pow(1-p,3));el.textContent=v.toFixed(f);if(p<1&&!reduce)requestAnimationFrame(step);else el.textContent=n.toFixed(f)})(s);co.unobserve(el)})},{threshold:.6});
+document.querySelectorAll('[data-n]').forEach(function(el){co.observe(el)});
+/* card tilt + spotlight */
+document.querySelectorAll('.card').forEach(function(c){
+ c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;c.style.setProperty('--mx',x+'px');c.style.setProperty('--my',y+'px');
+  if(c.classList.contains('tilt')&&!reduce&&c.classList.contains('in'))c.style.transform='perspective(800px) rotateX('+((.5-y/r.height)*7)+'deg) rotateY('+((x/r.width-.5)*7)+'deg) translateY(-4px)'});
+ c.addEventListener('mouseleave',function(){c.style.transform=''})});
+/* scroll progress */
+var pr=document.getElementById('prog');
+addEventListener('scroll',function(){pr.style.width=(scrollY/(document.documentElement.scrollHeight-innerHeight)*100)+'%'},{passive:true});
+})();
+</script>
 </body>
 </html>
